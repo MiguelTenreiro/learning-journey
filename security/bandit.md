@@ -23,4 +23,4 @@ The steps behind each skill are in [Linux techniques](../linux/techniques.md) an
 
 ## What I found hard
 
-- **Level 13:** The hardest part was understanding how to use the SSH key to get to the next level.
+- **Level 13:** The hardest part was understanding how to use the SSH key to get to the next level. Once I knew how permissions work, everything became clearer and easier.
