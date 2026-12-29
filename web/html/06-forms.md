@@ -8,6 +8,7 @@
 - [Button Types in HTML](#button-types-in-html)
 - [Client-Side Form Validation in HTML](#client-side-form-validation-in-html)
 - [Form States in HTML](#form-states-in-html)
+- [Why Inputs Need Associated Labels](#why-inputs-need-associated-labels)
 
 ## Forms, Labels, and Inputs in HTML
 
@@ -377,3 +378,84 @@ The input **can be focused but not edited**. Use the `value` attribute to set th
 - Give users **clear feedback** about what they can and cannot interact with
 - Help **prevent errors** by guiding users through the form
 - Improve the overall **user experience** and accessibility
+
+## Why Inputs Need Associated Labels
+
+### What labels do
+
+- Describe the **purpose of an input field** to all users
+- Allow screen readers to **announce the label** when the input is focused
+- Make forms **more user-friendly** for everyone
+- Improve **form conversion rates**
+- Help search engines **better understand page content** (SEO benefit)
+
+> You are making content for **humans first** — labels must be clear and descriptive, not just present.
+
+---
+
+### How to associate a label with an input
+
+The most common method — use the `for` attribute on `<label>` matching the `id` on `<input>`:
+
+```html
+<form>
+  <label for="name">Your Name</label>
+  <input type="text" id="name" />
+</form>
+```
+
+> When the input is focused, the screen reader announces **"Your Name"** — the user immediately understands what to enter.
+
+---
+
+### Two ways to associate labels
+
+#### Explicit association — `for` + `id`
+
+```html
+<label for="email">Email Address</label>
+<input type="email" id="email" />
+```
+
+#### Implicit association — nest input inside label
+
+```html
+<label>
+  Email Address
+  <input type="email" />
+</label>
+```
+
+---
+
+### What happens without a label
+
+```html
+<!-- ⚠️ no label — screen reader has no context -->
+<input type="text" />
+
+<!-- ⚠️ placeholder only — disappears when user starts typing -->
+<input type="text" placeholder="Your name" />
+```
+
+> `placeholder` text is **not a substitute** for a label — it disappears on input and is not reliably announced by all screen readers.
+
+---
+
+### Why labels matter
+
+| Benefit | Who it helps |
+|---|---|
+| Screen readers announce the field's purpose | Blind and visually impaired users |
+| Clicking the label focuses the input | All users — larger click target |
+| Clear field descriptions reduce errors | Users with cognitive disabilities |
+| Better page understanding for search engines | SEO |
+
+---
+
+### Quick checklist
+
+- [ ] Every `<input>` has an associated `<label>`
+- [ ] `for` value on `<label>` matches `id` value on `<input>`
+- [ ] Label text is **clear and descriptive**
+- [ ] `placeholder` is used as a hint only — never as a replacement for a label
