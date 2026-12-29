@@ -9,6 +9,10 @@ This log lists the skills I practised. It leaves out passwords and solutions, so
 | 3 to 4 | Hidden files, identifying file types, wildcards | `ls -a`, `cd`, `file` |
 | 5 to 6 | Searching by size, owner and permissions, hiding errors | `find` |
 | 7 to 8 | Filtering and sorting text, combining commands | `grep`, `sort`, `uniq` |
+| 9 to 10 | Extracting readable text from binary files, decoding Base64 | `strings`, `base64` |
+| 11 to 12 | Substitution ciphers, hex dumps, nested compression | `tr`, `xxd`, `gunzip`, `bunzip2`, `tar`, `mktemp` |
+
+The steps behind each skill are in [Linux techniques](../linux/techniques.md).
 
 ## Notes
 

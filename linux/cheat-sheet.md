@@ -59,6 +59,7 @@ Most commands work on any distribution. The package commands (`apt`) are for Deb
 | `touch file.txt` | Creates an empty file |
 | `mkdir folder` | Creates a folder |
 | `mkdir -p a/b/c` | Creates nested folders in one go |
+| `mktemp -d` | Creates a temporary folder and prints its path |
 | `cp file.txt copy.txt` | Copies a file |
 | `cp -r folder backup` | Copies a folder and its contents |
 | `mv old.txt new.txt` | Renames a file |
@@ -245,6 +246,8 @@ Add the numbers for each group: `rwx` = 7, `r-x` = 5, `---` = 0, so `-rwxr-x---`
 | `unzip backup.zip` | Extracts a zip file |
 | `gzip file.txt` | Compresses a file, replacing the original |
 | `gunzip file.txt.gz` | Decompresses it |
+| `bzip2 file.txt` | Compresses with bzip2, replacing the original |
+| `bunzip2 file.txt.bz2` | Decompresses it |
 
 ## Encoding and hashes
 

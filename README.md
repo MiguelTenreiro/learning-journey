@@ -22,6 +22,7 @@ Notes from freeCodeCamp's Responsive Web Design course.
 ## Linux
 
 - [Linux command cheat sheet](linux/cheat-sheet.md): everyday commands with short explanations
+- [Linux techniques](linux/techniques.md): step-by-step reminders for common tasks
 
 ## Security
 
