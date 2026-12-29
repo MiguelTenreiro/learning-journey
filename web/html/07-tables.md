@@ -5,6 +5,7 @@
 ## Contents
 
 - [HTML Tables](#html-tables)
+- [Accessible Tables — Best Practices](#accessible-tables--best-practices)
 
 ## HTML Tables
 
@@ -123,3 +124,149 @@
 | Structured key-value data | General content arrangement |
 
 > For layout, use **CSS Flexbox** or **CSS Grid** instead.
+
+## Accessible Tables — Best Practices
+
+### Why accessibility matters for tables
+
+Sighted users make visual associations between data and headers instantly. Screen reader users depend on **correct HTML structure** to make those same connections — it's the developer's responsibility to create them.
+
+---
+
+### 1. Use a `<caption>`
+
+Gives the table a title so users — especially screen reader users — immediately understand its purpose.
+
+Place `<caption>` **immediately after the opening `<table>` tag**:
+
+```html
+<table>
+  <caption>Our Pets</caption>
+  <!-- table content -->
+</table>
+```
+
+> Screen readers announce the caption **before** reading the table content.
+
+---
+
+### 2. Use `<th>` for row and column headers
+
+`<th>` defines a header cell — used at the start of a row or column to describe the data it contains:
+
+```html
+<table>
+  <caption>Our Pets</caption>
+  <thead>
+    <tr>
+      <th>Name</th>   <!-- column header -->
+      <th>Age</th>    <!-- column header -->
+      <th>Type</th>   <!-- column header -->
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Nora</th>   <!-- row header -->
+      <td>5</td>
+      <td>Dog</td>
+    </tr>
+    <tr>
+      <th>Gino</th>   <!-- row header -->
+      <td>2</td>
+      <td>Cat</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+---
+
+### 3. Use the `scope` attribute
+
+Explicitly tells screen readers whether a `<th>` is a **column header** or a **row header** — don't rely on the browser to guess:
+
+| Value | Use for |
+|---|---|
+| `scope="col"` | Column headers |
+| `scope="row"` | Row headers |
+
+```html
+<thead>
+  <tr>
+    <th scope="col">Name</th>
+    <th scope="col">Age</th>
+    <th scope="col">Type</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <th scope="row">Nora</th>
+    <td>5</td>
+    <td>Dog</td>
+  </tr>
+</tbody>
+```
+
+> When a header spans multiple cells (`rowspan`/`colspan`), `scope` applies to each spanned cell individually.
+
+---
+
+### 4. Keep table structure simple
+
+Complex tables with headers spanning multiple rows or columns may not be interpreted correctly by all screen readers:
+
+- **Flatten the table** as much as possible
+- Avoid unnecessary `rowspan` and `colspan`
+- Always ensure users can access the information even if their screen reader handles complex structures poorly
+
+---
+
+### 5. Cell width and height guidelines
+
+| | Recommendation |
+|---|---|
+| **Cell width** | Use relative values (percentages) — avoid fixed pixel values |
+| **Cell height** | Avoid defining it — lets users adjust text size freely |
+| **Table width** | Let the browser determine it — reduces horizontal scrolling |
+
+---
+
+### Accessible table — full example
+
+```html
+<table>
+  <caption>Our Pets</caption>
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Age</th>
+      <th scope="col">Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Nora</th>
+      <td>5</td>
+      <td>Dog</td>
+    </tr>
+    <tr>
+      <th scope="row">Gino</th>
+      <td>2</td>
+      <td>Cat</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+---
+
+### Quick checklist
+
+- [ ] `<caption>` placed immediately after `<table>`
+- [ ] `<th>` used for all row and column headers
+- [ ] `scope="col"` on column headers
+- [ ] `scope="row"` on row headers
+- [ ] Table structure kept as simple as possible
+- [ ] Cell widths use relative values
+- [ ] No fixed cell height defined
+- [ ] Table width left to the browser
