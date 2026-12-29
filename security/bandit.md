@@ -22,6 +22,7 @@ The steps behind each skill are in [Linux techniques](../linux/techniques.md) an
 - `uniq` only compares neighbouring lines, so the input has to be sorted first.
 - `2>/dev/null` hides error messages, which helps when searching the whole system.
 
-## What I found hard
+## What I learned along the way
 
 - **Level 13:** The hardest part was understanding how to use the SSH key to get to the next level. Once I knew how permissions work, everything became clearer and easier.
+- **Level 14:** This level was quite simple. I learned that overthinking does not always help: take a break, get some air and come back with a simpler approach.
