@@ -1,0 +1,17 @@
+# OverTheWire: Bandit
+
+[Bandit](https://overthewire.org/wargames/bandit/) teaches the Linux terminal through small challenges.
+This log lists the skills I practised. It leaves out passwords and solutions, so it does not spoil the game.
+
+| Levels | Skills practised | Commands |
+|---|---|---|
+| 0 to 2 | Connecting over SSH, reading files, unusual file names | `ssh`, `ls`, `cat` |
+| 3 to 4 | Hidden files, identifying file types, wildcards | `ls -a`, `cd`, `file` |
+| 5 to 6 | Searching by size, owner and permissions, hiding errors | `find` |
+| 7 to 8 | Filtering and sorting text, combining commands | `grep`, `sort`, `uniq` |
+
+## Notes
+
+- In `find -size`, `c` means bytes and `b` means 512-byte blocks.
+- `uniq` only compares neighbouring lines, so the input has to be sorted first.
+- `2>/dev/null` hides error messages, which helps when searching the whole system.

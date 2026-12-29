@@ -1,2 +1,34 @@
-# learning-journey
-My programming learning journey
+# Learning Journey
+
+My notes and practice as I learn web development, Linux and cybersecurity.
+
+## Web development
+
+Notes from freeCodeCamp's Responsive Web Design course.
+
+| Topic | What it covers |
+|---|---|
+| [HTML Basics](web/html/01-html-basics.md) | Elements, attributes, boilerplate, `div`, ids and classes, entities, scripts |
+| [SEO and Social Sharing](web/html/02-seo-and-social.md) | Meta descriptions and Open Graph tags |
+| [Images, Audio, Video and Embeds](web/html/03-media.md) | Formats, optimization, licenses, SVG, `iframe` |
+| [Links and Paths](web/html/04-links-and-paths.md) | `target`, absolute and relative paths, link states |
+| [Semantic HTML](web/html/05-semantic-html.md) | Structure, emphasis, quotes, dates, code |
+| [Forms](web/html/06-forms.md) | Labels, inputs, buttons, validation, states |
+| [Tables](web/html/07-tables.md) | Building accessible tables |
+| [Validation and DevTools](web/html/08-validation-and-devtools.md) | Validators, DOM inspector, DevTools |
+| [Accessibility](web/html/09-accessibility.md) | Screen readers, assistive technology, audits, headings |
+| [Review Sheets](web/html/10-reviews.md) | Summaries of basic HTML, semantic HTML, tables and forms |
+
+## Linux
+
+- [Linux command cheat sheet](linux/cheat-sheet.md): everyday commands with short explanations
+
+## Security
+
+- [OverTheWire: Bandit log](security/bandit.md): what I practised at each stage, without solutions
+
+## How this repository is organized
+
+- One folder per area, one file per topic
+- Finished projects live in their own repositories
+- No passwords, keys, client data or challenge solutions
