@@ -17,6 +17,7 @@ For a list of single commands, see the [cheat sheet](cheat-sheet.md).
 - [Decode ROT13](#decode-rot13)
 - [Turn a hex dump back into a file](#turn-a-hex-dump-back-into-a-file)
 - [Unpack a file compressed several times](#unpack-a-file-compressed-several-times)
+- [Talk to a network port](#talk-to-a-network-port)
 
 ## Open files with awkward names
 
@@ -136,3 +137,17 @@ file mystery
 | `ASCII text` | Finished: `cat mystery` |
 
 `gunzip` and `bunzip2` need the right extension, which is why the file is renamed first.
+
+## Talk to a network port
+
+A port is like a numbered door on a computer, and a program can be listening behind each one.
+`localhost` means "the computer I am on right now".
+
+```bash
+nc localhost 1234                      # connect, then type a message and press Enter
+cat message.txt | nc localhost 1234    # send the contents of a file
+```
+
+- After connecting, nothing may appear. The program is waiting for input.
+- Do not press the arrow keys inside `nc`. They are sent as symbols such as `^[[A` and spoil the message.
+- `Ctrl+C` closes the connection.

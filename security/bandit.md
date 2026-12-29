@@ -12,6 +12,7 @@ This log lists the skills I practised. It leaves out passwords and solutions, so
 | 9 to 10 | Extracting readable text from binary files, decoding Base64 | `strings`, `base64` |
 | 11 to 12 | Substitution ciphers, hex dumps, nested compression | `tr`, `xxd`, `gunzip`, `bunzip2`, `tar`, `mktemp` |
 | 13 | Copying files over SSH, private keys, file permissions | `scp`, `chmod`, `ssh -i` |
+| 14 | Sending text to a network port | `nc` |
 
 The steps behind each skill are in [Linux techniques](../linux/techniques.md) and [Permissions and SSH keys](../linux/permissions-and-ssh-keys.md).
 
