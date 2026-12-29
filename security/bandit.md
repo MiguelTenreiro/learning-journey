@@ -20,3 +20,7 @@ The steps behind each skill are in [Linux techniques](../linux/techniques.md) an
 - In `find -size`, `c` means bytes and `b` means 512-byte blocks.
 - `uniq` only compares neighbouring lines, so the input has to be sorted first.
 - `2>/dev/null` hides error messages, which helps when searching the whole system.
+
+## What I found hard
+
+- **Level 13:** The hardest part was understanding how to use the SSH key to get to the next level.
