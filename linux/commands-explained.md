@@ -155,7 +155,7 @@ diff before.txt after.txt
 - `<`: how it is in the **first** file
 - `>`: how it is in the **second** file
 
-The order matters: swapping the two names swaps the arrows.
+The order matters: swapping the two names swaps the arrows. With `diff old new`, `<` is what was there before and `>` is what is there now.
 
 ## strings: read a binary file
 
@@ -220,6 +220,17 @@ With a command at the end, `ssh` runs only that command, shows the result here a
 ```bash
 ssh maria@example.com "ls"
 ```
+
+### Why the difference matters: .bashrc
+
+`.bashrc` is a file with commands that run every time an interactive terminal opens. It usually sets colours and shortcuts, but it can contain anything, even `exit`, which would close the terminal at once.
+
+| How I connect | What happens |
+|---|---|
+| `ssh maria@example.com` | Opens an interactive terminal, so `.bashrc` runs completely |
+| `ssh maria@example.com "ls"` | Nobody is typing, so `.bashrc` usually stops at the start |
+
+If a broken `.bashrc` locks me out, a single command can still get in and read or repair it.
 
 ## Reading a long command
 

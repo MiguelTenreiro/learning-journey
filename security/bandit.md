@@ -15,6 +15,8 @@ This log lists the skills I practised. It leaves out passwords and solutions, so
 | 14 | Sending text to a network port | `nc` |
 | 15 | Sending text over an encrypted connection | `ncat --ssl`, `openssl s_client` |
 | 16 | Scanning ports, identifying services, saving a private key correctly | `nmap`, `ncat --ssl`, `chmod`, `ssh -i` |
+| 17 | Comparing two files | `diff` |
+| 18 | Running a single command over SSH, how `.bashrc` works | `ssh` |
 
 The steps behind each skill are in [Linux techniques](../linux/techniques.md), [Permissions and SSH keys](../linux/permissions-and-ssh-keys.md) and [How connections work](../linux/how-connections-work.md).
 
