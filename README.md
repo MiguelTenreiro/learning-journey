@@ -31,6 +31,7 @@ Notes from freeCodeCamp's Responsive Web Design course.
 ## Security
 
 - [OverTheWire: Bandit log](security/bandit.md): what I practised at each stage, without solutions
+- [TryHackMe log](security/tryhackme.md): rooms I completed and what I learned
 
 ## How this repository is organized
 
