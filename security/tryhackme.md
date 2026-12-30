@@ -5,6 +5,8 @@
 Rooms I have completed on [TryHackMe](https://tryhackme.com/), and what I learned in each one.
 This log leaves out answers and flags.
 
+My profile: [tryhackme.com/p/MiguelTenreiro](https://tryhackme.com/p/MiguelTenreiro)
+
 ## Pre Security path
 
 | Room | Topic | Tools |
