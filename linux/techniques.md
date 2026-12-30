@@ -18,6 +18,8 @@ For a list of single commands, see the [cheat sheet](cheat-sheet.md).
 - [Turn a hex dump back into a file](#turn-a-hex-dump-back-into-a-file)
 - [Unpack a file compressed several times](#unpack-a-file-compressed-several-times)
 - [Talk to a network port](#talk-to-a-network-port)
+- [Talk to an encrypted port](#talk-to-an-encrypted-port)
+- [Find open ports](#find-open-ports)
 
 ## Open files with awkward names
 
@@ -151,3 +153,42 @@ cat message.txt | nc localhost 1234    # send the contents of a file
 - After connecting, nothing may appear. The program is waiting for input.
 - Do not press the arrow keys inside `nc`. They are sent as symbols such as `^[[A` and spoil the message.
 - `Ctrl+C` closes the connection.
+
+## Talk to an encrypted port
+
+`nc` sends everything as plain text. If the port expects SSL/TLS (the encryption behind `https`), use a tool that supports it.
+
+```bash
+cat message.txt | ncat --ssl localhost 1234
+```
+
+`openssl` does the same job and can also show the certificate:
+
+```bash
+openssl s_client -connect localhost:1234           # shows certificate details first
+openssl s_client -connect localhost:1234 -quiet    # hides most of them
+```
+
+The long text about certificates is normal, not an error. Wait for it to stop before typing.
+
+## Find open ports
+
+`nmap` checks which ports on a computer are open and what is running behind them.
+
+**Only scan computers I own or have permission to test.**
+
+```bash
+nmap -p 1000-2000 localhost         # 1. which ports in this range are open?
+nmap -sV -p 1100,1500 localhost     # 2. what is running on those ports?
+```
+
+Scan the whole range first, because it is fast. Then use `-sV` only on the open ports, because it is slower.
+
+| Result | Meaning |
+|---|---|
+| `open` | A program is listening |
+| `closed` | Nothing is listening |
+| `filtered` | Something, such as a firewall, is blocking the check |
+| `unknown` | The port is open, but `nmap` does not know the service |
+| `ssl/...` | The service uses encryption |
+| `echo` | The service only repeats what it receives |

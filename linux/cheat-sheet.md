@@ -220,6 +220,9 @@ Add the numbers for each group: `rwx` = 7, `r-x` = 5, `---` = 0, so `-rwxr-x---`
 | `curl https://example.com` | Prints the contents of a web page |
 | `wget https://example.com/file.zip` | Downloads a file |
 | `nc host 1234` | Opens a raw connection to a port |
+| `ncat --ssl host 1234` | Opens an encrypted connection to a port |
+| `nmap -p 1000-2000 host` | Shows which ports in a range are open (only with permission) |
+| `nmap -sV -p 1100 host` | Tries to identify the service on a port |
 
 ## SSH and file transfer
 
