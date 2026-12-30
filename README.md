@@ -25,6 +25,7 @@ Notes from freeCodeCamp's Responsive Web Design course.
 - [Linux techniques](linux/techniques.md): step-by-step reminders for common tasks
 - [Permissions and SSH keys](linux/permissions-and-ssh-keys.md): who can read a file, and how to log in with a key
 - [How connections work](linux/how-connections-work.md): ports, handshakes, encryption, and what `nmap` and `nc` really do
+- [Useful options by tool](linux/tool-options.md): the options I need most, and when to use them
 
 ## Security
 
