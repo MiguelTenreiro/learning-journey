@@ -1,0 +1,242 @@
+# Commands Explained
+
+[Back to index](../README.md)
+
+What each command does, why it works, and how to read the result.
+Every example can be typed as it is. To practise without touching real files, start in an empty folder:
+
+```bash
+cd "$(mktemp -d)"
+```
+
+`mktemp -d` creates an empty temporary folder and prints its path. `$( )` runs that command first and hands its result to `cd`.
+
+## Contents
+
+- [How a command is built](#how-a-command-is-built)
+- [Joining commands: |, > and 2>](#joining-commands---and-2)
+- [cat: show a file](#cat-show-a-file)
+- [file: what is this?](#file-what-is-this)
+- [find: search for files](#find-search-for-files)
+- [grep: search inside files](#grep-search-inside-files)
+- [sort and uniq: handle repeated lines](#sort-and-uniq-handle-repeated-lines)
+- [diff: compare two files](#diff-compare-two-files)
+- [strings: read a binary file](#strings-read-a-binary-file)
+- [base64: encode and decode](#base64-encode-and-decode)
+- [tr: swap characters](#tr-swap-characters)
+- [chmod: change who can use a file](#chmod-change-who-can-use-a-file)
+- [ssh: use another computer](#ssh-use-another-computer)
+- [Reading a long command](#reading-a-long-command)
+
+## How a command is built
+
+```
+ls    -l       folder
+|     |        |
+what  how      on what
+```
+
+- **Command**: what to do
+- **Options**: how to do it. They start with `-` or `--`
+- **Arguments**: what to do it on, usually a file or folder
+
+## Joining commands: |, > and 2>
+
+A command normally prints its result on the screen. These symbols send it somewhere else:
+
+| Symbol | Sends the result to |
+|---|---|
+| `\|` | Another command |
+| `>` | A file, replacing what was there |
+| `>>` | The end of a file |
+| `2>` | Same as `>`, but only for error messages |
+
+```bash
+printf "pear\napple\n" > fruit.txt
+```
+
+`printf` writes text, and each `\n` starts a new line. `>` saves that text in `fruit.txt` instead of showing it.
+
+`/dev/null` is a place where everything disappears, so `2>/dev/null` means "throw the errors away".
+
+## cat: show a file
+
+```bash
+cat fruit.txt
+```
+
+```
+pear
+apple
+```
+
+`cat -` means "read from the keyboard". That is why a file called `-` has to be written as `./-`: the `./` says "in this folder", so `cat` knows it is a file.
+
+## file: what is this?
+
+`file` looks at the content and ignores the name. This matters because a name can be wrong or have no extension.
+
+```bash
+file fruit.txt
+```
+
+```
+fruit.txt: ASCII text
+```
+
+## find: search for files
+
+`find` walks through a folder and everything inside it. Each filter removes the files that do not match.
+
+```bash
+find . -type f -size 11c
+```
+
+- `.` starts in the current folder
+- `-type f` keeps only files
+- `-size 11c` keeps only files of exactly 11 bytes
+
+```
+./fruit.txt
+```
+
+The file has 11 bytes because every letter counts as one, and so does every new line: `pear` (4) + 1 + `apple` (5) + 1.
+
+## grep: search inside files
+
+`find` searches for files. `grep` searches for text inside them, and prints every line that contains it.
+
+```bash
+grep "app" fruit.txt
+```
+
+```
+apple
+```
+
+It also filters the result of another command: `ls | grep "fruit"`.
+
+## sort and uniq: handle repeated lines
+
+`uniq` compares each line only with the one before it. Repeated lines must be next to each other, so `sort` goes first.
+
+```bash
+printf "cat\ndog\ncat\n" > pets.txt
+sort pets.txt | uniq -c
+```
+
+```
+      2 cat
+      1 dog
+```
+
+- `uniq` shows each line once
+- `uniq -c` also counts them
+- `uniq -u` shows only the lines that are never repeated, here `dog`
+
+## diff: compare two files
+
+`diff` prints only what is different, which helps when two files are long and almost the same.
+
+```bash
+printf "apple\npear\ngrape\n" > before.txt
+printf "apple\nbanana\ngrape\n" > after.txt
+diff before.txt after.txt
+```
+
+```
+2c2
+< pear
+---
+> banana
+```
+
+- `2c2`: line 2 of the first file was **c**hanged into line 2 of the second. `a` would mean added and `d` deleted
+- `<`: how it is in the **first** file
+- `>`: how it is in the **second** file
+
+The order matters: swapping the two names swaps the arrows.
+
+## strings: read a binary file
+
+Programs and images contain mostly bytes that are not text. `strings` prints only the parts that look like text, 4 or more characters in a row.
+
+```bash
+strings /bin/ls | head -n 5
+```
+
+`head -n 5` keeps the first 5 lines, because the full result is very long.
+
+## base64: encode and decode
+
+Base64 rewrites any data using only common characters, so it can travel safely as text.
+
+```bash
+echo "hello" | base64          # aGVsbG8K
+echo "aGVsbG8K" | base64 -d    # hello
+```
+
+`-d` means *decode*. There is no key, so anyone can reverse it. It hides nothing.
+
+## tr: swap characters
+
+`tr` takes two lists and swaps each character in the first list for the one in the same position in the second.
+
+```bash
+echo "abc" | tr 'abc' 'xyz'    # xyz
+echo "abc" | tr 'a-z' 'A-Z'    # ABC
+```
+
+ROT13 uses the same idea, moving every letter 13 places: `tr 'A-Za-z' 'N-ZA-Mn-za-m'`.
+
+- First list: `A` to `Z`, then `a` to `z`
+- Second list: starts at `N`, the 14th letter, runs to `Z`, and continues from `A` to `M`. Then the same in lower case
+
+## chmod: change who can use a file
+
+The three numbers are me, my group and everyone else. Read is 4, write is 2, execute is 1, and they are added together.
+
+```bash
+chmod 600 pets.txt
+ls -l pets.txt
+```
+
+The line starts with `-rw-------`: I can read and write, and nobody else can do anything.
+More in [Permissions and SSH keys](permissions-and-ssh-keys.md).
+
+## ssh: use another computer
+
+```bash
+ssh -i mykey maria@example.com -p 2222
+```
+
+- `-i mykey`: the private key to use instead of a password
+- `maria`: the user on the **other** computer
+- `example.com`: which computer
+- `-p 2222`: which door to knock on
+
+With a command at the end, `ssh` runs only that command, shows the result here and leaves:
+
+```bash
+ssh maria@example.com "ls"
+```
+
+## Reading a long command
+
+A long command is only several small ones. Split it at each `|` and read from left to right.
+
+```bash
+ssh maria@example.com "cat notes.txt" | sed -n '/START/,/STOP/p' > part.txt
+```
+
+| Piece | What it does |
+|---|---|
+| `ssh maria@example.com` | Connects to the other computer |
+| `"cat notes.txt"` | Runs there and shows the file |
+| `\|` | Passes the text to the next command, which runs on my computer |
+| `sed -n '/START/,/STOP/p'` | Keeps only the lines from `START` to `STOP` |
+| `> part.txt` | Saves the result in a file on my computer |
+
+In the `sed` part, `-n` means "print nothing by default", `/START/,/STOP/` chooses the lines, and `p` prints them.
+
+If I do not understand a long command, I can run the first piece alone, look at the result, and then add the next one.
