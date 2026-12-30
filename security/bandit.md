@@ -19,6 +19,7 @@ This log lists the skills I practised. It leaves out passwords and solutions, so
 | 18 | Running a single command over SSH, how `.bashrc` works | `ssh` |
 | 19 | Programs that run with their owner's permissions (`setuid`) | `ls -l`, `whoami` |
 | 20 | Listening for a connection, client and server roles | `nc -l` |
+| 21 | Scheduled tasks, reading a script, absolute paths | `cron`, `cat` |
 
 The steps behind each skill are in [Linux techniques](../linux/techniques.md), [Permissions and SSH keys](../linux/permissions-and-ssh-keys.md) and [How connections work](../linux/how-connections-work.md).
 

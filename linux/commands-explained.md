@@ -14,6 +14,7 @@ cd "$(mktemp -d)"
 ## Contents
 
 - [How a command is built](#how-a-command-is-built)
+- [Relative and absolute paths](#relative-and-absolute-paths)
 - [Joining commands: |, > and 2>](#joining-commands---and-2)
 - [cat: show a file](#cat-show-a-file)
 - [file: what is this?](#file-what-is-this)
@@ -28,6 +29,7 @@ cd "$(mktemp -d)"
 - [setuid: borrow the owner's permissions](#setuid-borrow-the-owners-permissions)
 - [ssh: use another computer](#ssh-use-another-computer)
 - [nc: both sides of a connection](#nc-both-sides-of-a-connection)
+- [cron: scheduled tasks](#cron-scheduled-tasks)
 - [Reading a long command](#reading-a-long-command)
 
 ## How a command is built
@@ -41,6 +43,16 @@ what  how      on what
 - **Command**: what to do
 - **Options**: how to do it. They start with `-` or `--`
 - **Arguments**: what to do it on, usually a file or folder
+
+## Relative and absolute paths
+
+| Kind | Example | Where Linux looks |
+|---|---|---|
+| Relative | `notes.txt` | In the folder I am in |
+| Absolute | `/home/maria/notes.txt` | Always the same place, wherever I am |
+
+An absolute path starts with `/`. It is like giving the full address instead of saying "next door".
+`No such file or directory` often means the name is right but I am in the wrong folder.
 
 ## Joining commands: |, > and 2>
 
@@ -289,6 +301,30 @@ Now anything typed in one appears in the other. `Ctrl+C` ends it.
 - Some versions of `nc` want `nc -l 4000`, without `-p`.
 
 The other side does not have to be `nc`. It can be any program that connects to that port.
+
+## cron: scheduled tasks
+
+`cron` runs commands by itself at set times. System tasks are listed in files inside `/etc/cron.d/`, one per line:
+
+```
+30 8 * * *  maria  /home/maria/backup.sh
+```
+
+| Part | Meaning |
+|---|---|
+| `30` | Minute |
+| `8` | Hour |
+| `* * *` | Day of the month, month, day of the week. `*` means "every" |
+| `maria` | The user the task runs as |
+| `/home/maria/backup.sh` | What it runs |
+
+- `* * * * *` means every minute
+- `@reboot` means "when the computer starts". It does not restart anything
+- `&> /dev/null` at the end throws away everything the task would print
+
+A file ending in `.sh` is normally a **script**: a text file with commands that run in order. I can read it with `cat`. The first line, `#!/bin/bash`, says which program should run it.
+
+**Why it matters for security:** the task runs with that user's permissions. If it copies private information to a place everyone can read, such as a file in `/tmp` with permission `644`, the original protection no longer helps.
 
 ## Reading a long command
 
