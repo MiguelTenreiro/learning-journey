@@ -17,6 +17,7 @@ This log lists the skills I practised. It leaves out passwords and solutions, so
 | 16 | Scanning ports, identifying services, saving a private key correctly | `nmap`, `ncat --ssl`, `chmod`, `ssh -i` |
 | 17 | Comparing two files | `diff` |
 | 18 | Running a single command over SSH, how `.bashrc` works | `ssh` |
+| 19 | Programs that run with their owner's permissions (`setuid`) | `ls -l`, `whoami` |
 
 The steps behind each skill are in [Linux techniques](../linux/techniques.md), [Permissions and SSH keys](../linux/permissions-and-ssh-keys.md) and [How connections work](../linux/how-connections-work.md).
 

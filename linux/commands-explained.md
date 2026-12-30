@@ -25,6 +25,7 @@ cd "$(mktemp -d)"
 - [base64: encode and decode](#base64-encode-and-decode)
 - [tr: swap characters](#tr-swap-characters)
 - [chmod: change who can use a file](#chmod-change-who-can-use-a-file)
+- [setuid: borrow the owner's permissions](#setuid-borrow-the-owners-permissions)
 - [ssh: use another computer](#ssh-use-another-computer)
 - [Reading a long command](#reading-a-long-command)
 
@@ -203,6 +204,32 @@ ls -l pets.txt
 
 The line starts with `-rw-------`: I can read and write, and nobody else can do anything.
 More in [Permissions and SSH keys](permissions-and-ssh-keys.md).
+
+## setuid: borrow the owner's permissions
+
+A program normally runs with **my** permissions. A program marked `setuid` runs with the permissions of the **file's owner**, no matter who starts it.
+
+It is like asking an employee to fetch something from a room I am not allowed to enter.
+
+```bash
+ls -l /usr/bin/passwd
+```
+
+```
+-rwsr-xr-x 1 root root ... /usr/bin/passwd
+```
+
+The `s` in place of the owner's `x` is the `setuid` mark. `passwd` usually needs it because passwords are stored in a file that only `root` can change, and I still have to be able to change mine.
+
+`whoami` shows which user a command is running as, so it is a quick way to check whose permissions are being used.
+
+**Why it matters for security:** if a `setuid` program allows more than it should, anyone who runs it gains the owner's powers. This command lists them on my own computer:
+
+```bash
+find / -type f -perm -4000 2>/dev/null
+```
+
+`4000` is the number for `setuid`, and the `-` before it means "at least this permission".
 
 ## ssh: use another computer
 
