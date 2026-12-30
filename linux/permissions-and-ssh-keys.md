@@ -120,11 +120,22 @@ ssh -i mykey maria@example.com -p 2222       # 2. log in with it
 
 `-i` stands for *identity file*: the key to use.
 
+A new file is often readable by other users, so run `chmod 600` every time I save a key.
+
+To check that a key was copied completely, without showing it:
+
+```bash
+head -n 1 mykey    # should be the BEGIN line
+tail -n 1 mykey    # should be the END line
+```
+
 ## Errors and what they mean
 
 | Message | Cause | Fix |
 |---|---|---|
 | `UNPROTECTED PRIVATE KEY FILE` | Other users can read the key | `chmod 600 mykey` |
+| `invalid format` | The key was not copied completely | Copy it again, including the `BEGIN` and `END` lines |
+| `Connection refused` | Nothing is accepting connections on that port | Check the port number |
 | It asks for a password instead of using the key | The key was not given, or it was ignored | Add `-i mykey` and read any warning above the prompt |
 | `Could not resolve hostname` | The server name is wrong or incomplete | Write the full address |
 | `No such file or directory` | Wrong name or wrong folder | Check with `ls` |

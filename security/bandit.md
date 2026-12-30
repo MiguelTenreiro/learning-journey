@@ -14,8 +14,9 @@ This log lists the skills I practised. It leaves out passwords and solutions, so
 | 13 | Copying files over SSH, private keys, file permissions | `scp`, `chmod`, `ssh -i` |
 | 14 | Sending text to a network port | `nc` |
 | 15 | Sending text over an encrypted connection | `ncat --ssl`, `openssl s_client` |
+| 16 | Scanning ports, identifying services, saving a private key correctly | `nmap`, `ncat --ssl`, `chmod`, `ssh -i` |
 
-The steps behind each skill are in [Linux techniques](../linux/techniques.md) and [Permissions and SSH keys](../linux/permissions-and-ssh-keys.md).
+The steps behind each skill are in [Linux techniques](../linux/techniques.md), [Permissions and SSH keys](../linux/permissions-and-ssh-keys.md) and [How connections work](../linux/how-connections-work.md).
 
 ## Notes
 
