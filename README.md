@@ -24,6 +24,7 @@ Notes from freeCodeCamp's Responsive Web Design course.
 - [Linux command cheat sheet](linux/cheat-sheet.md): everyday commands with short explanations
 - [Linux techniques](linux/techniques.md): step-by-step reminders for common tasks
 - [Permissions and SSH keys](linux/permissions-and-ssh-keys.md): who can read a file, and how to log in with a key
+- [How connections work](linux/how-connections-work.md): ports, handshakes, encryption, and what `nmap` and `nc` really do
 
 ## Security
 
