@@ -11,6 +11,7 @@ This log leaves out answers and flags.
 |---|---|---|
 | Offensive Security Intro | Finding hidden pages on a practice website | DirBuster |
 | Defensive Security Intro | What defensive security teams do | |
+| Careers in Cyber | Different jobs in security. My quiz match: **penetration tester** | |
 
 ## Ideas worth remembering
 
