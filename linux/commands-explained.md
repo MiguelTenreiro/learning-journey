@@ -27,6 +27,7 @@ cd "$(mktemp -d)"
 - [chmod: change who can use a file](#chmod-change-who-can-use-a-file)
 - [setuid: borrow the owner's permissions](#setuid-borrow-the-owners-permissions)
 - [ssh: use another computer](#ssh-use-another-computer)
+- [nc: both sides of a connection](#nc-both-sides-of-a-connection)
 - [Reading a long command](#reading-a-long-command)
 
 ## How a command is built
@@ -258,6 +259,36 @@ ssh maria@example.com "ls"
 | `ssh maria@example.com "ls"` | Nobody is typing, so `.bashrc` usually stops at the start |
 
 If a broken `.bashrc` locks me out, a single command can still get in and read or repair it.
+
+## nc: both sides of a connection
+
+Every connection has two sides:
+
+- The **server** waits for someone to connect
+- The **client** starts the connection
+
+`nc` can be either one. To see it working, open two terminals on the same computer.
+
+Terminal A waits (`-l` means *listen*, `-p` chooses the port):
+
+```bash
+nc -l -p 4000
+```
+
+Terminal B connects:
+
+```bash
+nc localhost 4000
+```
+
+Now anything typed in one appears in the other. `Ctrl+C` ends it.
+
+- Start the listening side first. Otherwise there is nobody to answer, and the result is `Connection refused`.
+- Use a port above 1023. The lower ones are normally reserved for `root`.
+- `Address already in use` means another program has that port. Choose a different one on both sides.
+- Some versions of `nc` want `nc -l 4000`, without `-p`.
+
+The other side does not have to be `nc`. It can be any program that connects to that port.
 
 ## Reading a long command
 
