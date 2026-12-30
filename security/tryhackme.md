@@ -10,6 +10,7 @@ This log leaves out answers and flags.
 | Room | Topic | Tools |
 |---|---|---|
 | Offensive Security Intro | Finding hidden pages on a practice website | DirBuster |
+| Defensive Security Intro | What defensive security teams do | |
 
 ## Ideas worth remembering
 
@@ -33,3 +34,20 @@ A website can have pages that no link points to, such as `/admin`. Tools like Di
 **Lesson:** hiding a page does not protect it. The page has to check who is opening it.
 
 **Only test websites I own or have permission to test.**
+
+### Offensive and defensive security
+
+| | Offensive | Defensive |
+|---|---|---|
+| Goal | Find weaknesses before attackers do | Prevent, detect and stop attacks |
+| Typical question | "How could I get in?" | "Is someone getting in?" |
+| Example job | Penetration tester | SOC analyst |
+
+Words that come up often on the defensive side:
+
+- **SOC** (Security Operations Center): the team that watches systems for signs of an attack
+- **Log**: a record of what happened on a system, such as who logged in and when
+- **SIEM** (Security Information and Event Management): a tool that collects logs from many systems in one place and raises alerts
+- **Alert**: a warning that something looks unusual. Someone still has to check whether it is a real attack
+- **False positive**: an alert that turns out to be harmless
+- **Incident response**: the steps taken when an attack is real
