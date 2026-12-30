@@ -13,6 +13,10 @@ This log leaves out answers and flags.
 | Defensive Security Intro | What defensive security teams do | |
 | Careers in Cyber | Different jobs in security. My quiz match: **penetration tester** | |
 
+## My thoughts
+
+- **Careers in Cyber:** The quiz matched me with penetration tester. I think I liked it. Only time will tell.
+
 ## Ideas worth remembering
 
 ### Finding hidden pages
