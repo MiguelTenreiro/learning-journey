@@ -28,6 +28,10 @@ Notes from freeCodeCamp's Responsive Web Design course.
 - [How connections work](linux/how-connections-work.md): ports, handshakes, encryption, and what `nmap` and `nc` really do
 - [Useful options by tool](linux/tool-options.md): the options I need most, and when to use them
 
+## Networking
+
+- [Networking Basics](networking/README.md): notes and progress from Cisco's free course (just started)
+
 ## Security
 
 - [OverTheWire: Bandit log](security/bandit.md): what I practised at each stage, without solutions
