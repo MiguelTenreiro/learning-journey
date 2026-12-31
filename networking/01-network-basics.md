@@ -4,7 +4,7 @@
 
 ## Communication in a Connected World
 
-*Module 1: in progress.*
+*Module 1: completed.*
 
 ### What is the internet?
 

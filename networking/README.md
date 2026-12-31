@@ -18,7 +18,7 @@ I write them in my own words, with my own examples. Course text and test answers
 
 A ticked box means I finished the module and wrote my notes.
 
-- [ ] 1. Communication in a Connected World
+- [x] 1. Communication in a Connected World
 - [ ] 2. Network Components, Types, and Connections
 - [ ] 3. Wireless and Mobile Networks
 - [ ] 4. Build a Home Network
