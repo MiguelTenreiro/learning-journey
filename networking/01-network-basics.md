@@ -62,7 +62,7 @@ Computers are not the only devices that connect to the internet.
 | Device | What it does |
 |---|---|
 | Smart car | Gets maps, music and video, and can call for help. Shows maintenance alerts and security status on a phone |
-| RFID tag | A small label with a chip and antenna that sends an ID to a nearby reader by radio. Example: a hotel key card |
+| RFID tag | A small label with a chip and antenna that sends an ID to a nearby reader by radio. Used to identify and track objects. Examples: a hotel key card, a label on clothes in a shop |
 | Sensor | Measures something, such as temperature, humidity, wind speed or soil moisture |
 | Actuator | Does something automatically, based on what a sensor measured |
 | Medical device | Pacemakers, insulin pumps and hospital monitors can send data and alerts about a patient |
@@ -103,6 +103,8 @@ Computers use codes to turn characters into bits. A common one is **ASCII**, whe
 ### How bits travel
 
 Bits are turned into signals to cross the network **media**, the physical path between devices. The signal can change type several times on the way.
+
+Media is not the same as **peripherals**, which are devices connected to a computer, such as a mouse, keyboard or printer.
 
 | Signal | Media | Common use |
 |---|---|---|
