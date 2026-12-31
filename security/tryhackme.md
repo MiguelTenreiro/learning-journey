@@ -14,6 +14,7 @@ My profile: [tryhackme.com/p/MiguelTenreiro](https://tryhackme.com/p/MiguelTenre
 | Offensive Security Intro | Finding hidden pages on a practice website | DirBuster |
 | Defensive Security Intro | What defensive security teams do | |
 | Careers in Cyber | Different jobs in security. My quiz match: **penetration tester** | |
+| Inside a Computer System | The main parts of a computer and how it starts up | |
 
 ## My thoughts
 
@@ -58,3 +59,23 @@ Words that come up often on the defensive side:
 - **Alert**: a warning that something looks unusual. Someone still has to check whether it is a real attack
 - **False positive**: an alert that turns out to be harmless
 - **Incident response**: the steps taken when an attack is real
+
+### What is inside a computer
+
+| Part | What it does |
+|---|---|
+| Motherboard | Connects all the other parts |
+| CPU | Runs the instructions |
+| RAM | Holds what is in use right now. It is emptied when the power goes off |
+| Storage (SSD or HDD) | Keeps files and the operating system, even without power |
+| Power supply | Gives electricity to every part |
+
+What happens when I press the power button:
+
+1. The parts receive power and the **UEFI** starts. This is the software stored on the motherboard, and it replaced the older BIOS
+2. The UEFI checks that the basic hardware works
+3. It looks for a device to start from, following a set order
+4. The **bootloader** on that device loads the operating system into RAM
+5. The operating system takes control
+
+**Why it matters for security:** whatever runs before the operating system is hard for the operating system to check. **Secure Boot** helps by only allowing signed, trusted software to start.
