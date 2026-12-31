@@ -67,6 +67,76 @@ Computers are not the only devices that connect to the internet.
 | Actuator | Does something automatically, based on what a sensor measured |
 | Medical device | Pacemakers, insulin pumps and hospital monitors can send data and alerts about a patient |
 
+### What is data?
+
+Data is information in a form that a device can store or send. A text message and a photo uploaded to Instagram are both data.
+
+**Types of personal data**
+
+| Type | In short | Examples |
+|---|---|---|
+| Volunteered | I share it | A social media post, a profile photo, my name and email in a sign-up form |
+| Observed | It is recorded while I do something | The location saved by my phone, the pages I visit on a website |
+| Inferred | Someone works it out from the other two | My preferences, or the area where I live |
+
+One card payment shows the difference:
+
+- "Paid at a café in Portland at 9:00" is **observed**
+- "Probably lives or works near there and likes coffee" is **inferred**
+
+### Bits and bytes
+
+- **Bit** is short for *binary digit*. It is the smallest piece of data, and it can only be `0` or `1`
+- A **byte** is a group of 8 bits
+- Computers and networks store and send everything as bits, including images, sound and video
+- **Input devices**, such as a mouse, keyboard or microphone, turn what I do into bits
+- **Output devices**, such as a monitor, printer or speakers, turn bits into something I can understand
+
+Computers use codes to turn characters into bits. A common one is **ASCII**, where each character takes one byte:
+
+| Character | Bits |
+|---|---|
+| `A` | `01000001` |
+| `9` | `00111001` |
+| `#` | `00100011` |
+
+### How bits travel
+
+Bits are turned into signals to cross the network **media**, the physical path between devices. The signal can change type several times on the way.
+
+| Signal | Media | Common use |
+|---|---|---|
+| Electrical pulses | Copper cable | Homes and small businesses |
+| Light pulses | Fiber-optic cable | Larger networks and long distances |
+| Radio waves, microwaves or infrared | Air | Wi-Fi at home and at work |
+
+### Bandwidth, throughput and latency
+
+| Word | Meaning | In a water pipe |
+|---|---|---|
+| Bandwidth | The **maximum** data a connection can carry per second | How wide the pipe is |
+| Throughput | The **real** amount that gets through per second | How much water comes out |
+| Latency | The **time** data takes to get from one point to another | How long the water takes to arrive |
+
+Bandwidth is measured in bits per second (bps):
+
+| Unit | Bits per second |
+|---|---|
+| Kbps | 1 thousand |
+| Mbps | 1 million |
+| Gbps | 1 billion |
+| Tbps | 1 trillion |
+
+**Bits are not bytes:** 8 bits = 1 byte, so a 100 Mbps connection downloads at most 12.5 MB per second.
+
+Throughput is usually lower than bandwidth. It depends on:
+
+- How much data is using the connection
+- The type of data being sent
+- Latency, because each device on the way adds a small delay
+
+**The slowest link sets the limit.** One narrow section of pipe slows down the whole path. An online speed test measures throughput.
+
 ## Network Components, Types, and Connections
 
 *Module 2: not started yet.*
